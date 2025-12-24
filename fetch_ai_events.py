@@ -65,6 +65,7 @@
 
 # fetch_ai_events.py
 import openai
+import os
 from datetime import date
 from sqlalchemy.orm import Session
 from database import SessionLocal
@@ -72,8 +73,8 @@ from models import Event
 import json
 import re
 
-# Use your OpenAI API key
-openai.api_key = ""
+# Use OpenAI API key from environment
+openai.api_key = os.getenv("OPENAI_API_KEY", "")
 
 def fetch_events_from_ai():
     prompt = f"""
